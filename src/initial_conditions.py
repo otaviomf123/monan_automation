@@ -130,9 +130,9 @@ class InitialConditionsGenerator:
         """
         self.logger.info("[INFO] Creating symbolic links to WPS FILE outputs...")
         
-        # Generate search pattern based on run date
-        run_year = self.dates['run_date'][:4]
-        file_pattern = f"FILE:{run_year}-*"
+        # Generate search pattern of first file based on run date
+        run_date = self.dates['run_date']
+        file_pattern = f"FILE:{run_date[0:4]}-{run_date[4:6]}-{run_date[6:8]}_00"
         
         self.logger.debug(f"[DEBUG] Searching pattern: {file_pattern}")
         self.logger.debug(f"[DEBUG] In directory: {ic_dir}")
