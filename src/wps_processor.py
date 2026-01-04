@@ -383,7 +383,7 @@ class WPSProcessor:
                 cwd=work_dir,
                 capture_output=True,
                 text=True,
-                timeout=1800  # 30 minute timeout
+                timeout=3600  # 30 minute timeout
             )
             
             if result.returncode != 0:
