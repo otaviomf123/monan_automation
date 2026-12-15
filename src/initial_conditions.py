@@ -479,10 +479,11 @@ class InitialConditionsGenerator:
             self.logger.info("[INFO] Starting initialization (this may take 5-30 minutes)...")
             
             result = subprocess.run(
-                ["./init_atmosphere_model"],
+                "./init_atmosphere_model",
                 cwd=init_dir,
                 capture_output=True,
                 text=True,
+                shell=True,
                 timeout=3600  # 1 hour timeout
             )
             
