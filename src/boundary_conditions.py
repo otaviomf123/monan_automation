@@ -43,7 +43,7 @@ class BoundaryConditionsGenerator:
         self.logger.info("Criando links para arquivos FILE...")
         
         # Buscar arquivos FILE no diretorio IC
-        file_pattern = f"FILE:{self.dates['run_date'][:4]}-*"  # Ex: FILE:2025-*
+        file_pattern = f"FILE:*"
         file_list = list(ic_dir.glob(file_pattern))
         
         if not file_list:

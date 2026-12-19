@@ -394,7 +394,9 @@ class ModelRunner:
 #SBATCH --ntasks-per-node={self.slurm['ntasks_per_node']}
 #SBATCH --mem={self.slurm['memory']}
 #SBATCH --job-name={self.slurm['job_name']}
+#SBATCH --exclusive
 
+ulimit -s unlimited
 source {bashrc_path}
 
 # Arquivo para salvar os tempos de execucao
@@ -469,7 +471,7 @@ exit $EXIT_CODE
                 shell=True,
                 capture_output=True,
                 text=True,
-                timeout=30
+                timeout=180
             )
             
             if result.returncode == 0:

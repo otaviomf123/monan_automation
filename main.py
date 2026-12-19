@@ -16,6 +16,7 @@ Data: 2025
 
 import argparse
 import logging
+import resource
 import sys
 from pathlib import Path
 
@@ -32,6 +33,9 @@ from src.utils import setup_logging, create_directory_structure
 def main():
     """Funcao principal do pipeline MONAN/MPAS"""
     
+    # Aumenta stack para poder executar com Intel OneAPI
+    resource.setrlimit(resource.RLIMIT_STACK, (resource.RLIM_INFINITY, resource.RLIM_INFINITY))
+
     # Argumentos da linha de comando
     parser = argparse.ArgumentParser(description='MONAN/MPAS Pipeline Runner')
     parser.add_argument('--config', '-c', default='config.yml', 
